@@ -1,147 +1,123 @@
 
-let transactions = JSON.parse(
-    localStorage.getItem("transactions")
-) || [];
 
-let monthlyBudget = Number(
-    localStorage.getItem("monthlyBudget")
-) || 0;
+let transactions = [];
+let monthlyBudget = 0;
 
-function saveData() {
-    localStorage.setItem(
-        "transactions",
-        JSON.stringify(transactions)
-    );
-
-    localStorage.setItem(
-        "monthlyBudget",
-        monthlyBudget
-    );
-}
-
+// Set Monthly Budget
 function setBudget() {
-    const value = Number(
-        document.getElementById("budget").value
-    );
+    const budgetInput = document.getElementById("budget");
+    monthlyBudget = Number(budgetInput.value);
 
-    if (!Number.isFinite(value) || value <= 0) {
-        alert("Enter a valid budget!");
+    if (monthlyBudget <= 0) {
+        alert("Please enter a valid budget!");
         return;
     }
 
-    monthlyBudget = value;
-    saveData();
-    updateDashboard();
-    document.getElementById("budget").value = "";
+    updateDisplay();
 }
 
+// Add Transaction
 function addTransaction() {
-    const description =
-        document.getElementById("description").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const amount = Number(document.getElementById("amount").value);
+    const type = document.getElementById("type").value;
+    const category = document.getElementById("category").value;
 
-    const amount = Number(
-        document.getElementById("amount").value
-    );
-
-    const type =
-        document.getElementById("type").value;
-
-    const category =
-        document.getElementById("category").value;
-
-    if (!description || !Number.isFinite(amount) || amount <= 0) {
-        alert("Please enter valid transaction details!");
+    if (description === "" || amount <= 0 || !Number.isFinite(amount)) {
+        alert("Please enter description and valid amount!");
         return;
     }
 
-    transactions.push({
-        id: Date.now() + Math.random(),
-        description,
-        amount,
-        type,
-        category
-    });
+    const transaction = {
+        id: Date.now(),
+        description: description,
+        amount: amount,
+        type: type,
+        category: category
+    };
 
-    saveData();
-    updateDashboard();
+    transactions.push(transaction);
 
+    // Clear input fields
     document.getElementById("description").value = "";
     document.getElementById("amount").value = "";
+
+    updateDisplay();
 }
 
-function deleteTransaction(id) {
-    transactions = transactions.filter(
-        transaction => transaction.id !== id
-    );
+// Update Transaction History and Totals
+function updateDisplay() {
+    const transactionList = document.getElementById("transactionList");
 
-    saveData();
-    updateDashboard();
-}
+    transactionList.innerHTML = "";
 
-function updateDashboard() {
-    let income = 0;
-    let expense = 0;
+    let totalIncome = 0;
+    let totalExpense = 0;
 
-    transactions.forEach(transaction => {
+    transactions.forEach((transaction) => {
+
         if (transaction.type === "income") {
-            income += transaction.amount;
+            totalIncome += transaction.amount;
         } else {
-            expense += transaction.amount;
+            totalExpense += transaction.amount;
         }
-    });
 
-    const balance = income - expense;
-
-    document.getElementById("income").textContent =
-        "₹" + income.toFixed(2);
-
-    document.getElementById("expense").textContent =
-        "₹" + expense.toFixed(2);
-
-    document.getElementById("balance").textContent =
-        "₹" + balance.toFixed(2);
-
-    document.getElementById("budgetStatus").textContent =
-        `Budget: ₹${monthlyBudget.toFixed(2)} | ` +
-        `Spent: ₹${expense.toFixed(2)} | ` +
-        `Remaining: ₹${(monthlyBudget - expense).toFixed(2)}`;
-
-    const list =
-        document.getElementById("transactionList");
-
-    list.innerHTML = "";
-
-    transactions.forEach(transaction => {
         const row = document.createElement("tr");
 
-        [
-            transaction.description,
-            transaction.category,
-            transaction.type,
-            "₹" + transaction.amount.toFixed(2)
-        ].forEach(value => {
-            const cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
-        });
+        const descriptionCell = document.createElement("td");
+        descriptionCell.textContent = transaction.description;
+
+        const categoryCell = document.createElement("td");
+        categoryCell.textContent = transaction.category;
+
+        const typeCell = document.createElement("td");
+        typeCell.textContent = transaction.type;
+
+        const amountCell = document.createElement("td");
+        amountCell.textContent = "₹" + transaction.amount;
 
         const actionCell = document.createElement("td");
         const deleteButton = document.createElement("button");
 
         deleteButton.textContent = "Delete";
-        deleteButton.className = "delete-btn";
-        deleteButton.onclick = () =>
+        deleteButton.onclick = function () {
             deleteTransaction(transaction.id);
+        };
 
         actionCell.appendChild(deleteButton);
+
+        row.appendChild(descriptionCell);
+        row.appendChild(categoryCell);
+        row.appendChild(typeCell);
+        row.appendChild(amountCell);
         row.appendChild(actionCell);
 
-        list.appendChild(row);
+        transactionList.appendChild(row);
     });
+
+    const balance = totalIncome - totalExpense;
+    const remainingBudget = monthlyBudget - totalExpense;
+
+    document.getElementById("income").textContent =
+        "₹" + totalIncome;
+
+    document.getElementById("expense").textContent =
+        "₹" + totalExpense;
+
+    document.getElementById("balance").textContent =
+        "₹" + balance;
+
+    document.getElementById("budgetStatus").textContent =
+        "Budget: ₹" + monthlyBudget +
+        " | Remaining: ₹" + remainingBudget;
 }
 
-// Load saved data when the page opens
-document.getElementById("budget").value =
-    monthlyBudget || "";
+// Delete Transaction
+function deleteTransaction(id) {
+    transactions = transactions.filter(
+        transaction => transaction.id !== id
+    );
 
-updateDashboard();
+    updateDisplay();
+}
+
