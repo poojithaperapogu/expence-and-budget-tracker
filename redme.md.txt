@@ -1,0 +1,86 @@
+
+# Expense and Budget Tracker
+
+## Project Description
+Expense and Budget Tracker is a web-based application designed to help users manage their daily income and expenses. It allows users to set a monthly budget, track spending, monitor their balance, and maintain transaction history.
+
+## Features
+- Add income transactions.
+- Add expense transactions.
+- Set a monthly budget.
+- Calculate total income.
+- Calculate total expenses.
+- Display available balance.
+- Categorize transactions.
+- Delete transactions.
+- Store data using browser Local Storage.
+- Responsive user interface.
+
+## Technologies Used
+- HTML5
+- CSS3
+- JavaScript
+- Browser Local Storage
+
+## Project Structure
+
+```text
+Expense-Budget-Tracker/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
+
+## Installation and Setup
+
+1. Download or clone the project.
+2. Open the project folder in Visual Studio Code.
+3. Make sure all three source files are present.
+4. Open `index.html` in your browser.
+5. Start managing your income and expenses.
+
+## How to Use
+
+1. Enter your monthly budget.
+2. Click the Set Budget button.
+3. Enter the transaction description.
+4. Enter the transaction amount.
+5. Select Income or Expense.
+6. Select the appropriate category.
+7. Click Add Transaction.
+8. View your income, expenses, and remaining balance.
+9. Delete transactions when required.
+
+## Categories
+- Salary
+- Food
+- Travel
+- Shopping
+- Education
+- Bills
+- Other
+
+## Data Storage
+The application uses JavaScript Local Storage to save transaction details and budget information in the browser.
+
+Data remains available after refreshing the page in the same browser.
+
+## Future Enhancements
+- User registration and login.
+- MySQL database integration.
+- Monthly and yearly expense reports.
+- Interactive charts and graphs.
+- Export reports to PDF or Excel.
+- Search and filter transactions.
+- Multiple user accounts.
+
+## Project Objective
+The main objective of this project is to help users improve their financial management by tracking income, controlling expenses, and planning monthly budgets.
+
+## Author
+Student Project
+
+## License
+This project is developed for educational purposes.
